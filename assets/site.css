@@ -48,8 +48,8 @@ header.hero{position:relative;overflow:hidden}
 .lf-node{fill:var(--panel);stroke:var(--rose);stroke-width:1.1}
 .hero .wrap{position:relative}
 header.hero{padding:64px 0 44px}
-.hero .wrap{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
-.vizier{position:relative;width:300px;aspect-ratio:1;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}
+.vizier{position:relative;width:280px;aspect-ratio:1;margin:0 auto}
 .vizier img{position:absolute;inset:16.5%;width:67%;height:67%;border-radius:50%;object-fit:cover;display:block}
 .vizier svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .vz-ring{fill:none;stroke:var(--gold-s);stroke-width:1.2}
@@ -62,15 +62,22 @@ header.hero{padding:64px 0 44px}
 .vz-lockg{animation:vz-lock .5s ease-out 1.2s both}
 @keyframes vz-close{from{transform:rotate(-75deg);opacity:.2}to{transform:rotate(0);opacity:1}}
 @keyframes vz-lock{from{opacity:0}to{opacity:1}}
-.readout{font:400 .72rem/1.5 var(--mono);color:var(--text-3);text-align:center;margin-top:10px;letter-spacing:.02em}
+.readout{font:400 .72rem/1.5 var(--mono);color:var(--text-3);margin:14px 0 0;letter-spacing:.02em}
 .kicker{font:500 .8rem/1 var(--mono);color:var(--gold-t);letter-spacing:.14em;margin:0 0 12px}
 h1{font:600 clamp(2.7rem,6.5vw,4.3rem)/1.02 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
 .tagline{font:italic 500 1.4rem/1.35 var(--serif);color:var(--text-2);margin:0 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 24px;padding:0;list-style:none;font:400 .76rem/1.4 var(--mono);color:var(--text-2)}
+.chips{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 18px;margin:0 0 24px;padding:0;list-style:none;font:400 .76rem/1.4 var(--mono);color:var(--text-2)}
 .chips li{display:inline-flex;align-items:center;gap:7px}
 .chips li::before{content:"";width:5px;height:5px;border:1px solid var(--gold-s);transform:rotate(45deg);flex:none}
 nav.links{display:flex;flex-wrap:wrap;gap:6px}
-nav.links a{font:500 .8rem/1 var(--mono);color:var(--text);text-decoration:none;padding:12px 11px;border:1px solid var(--gold-s);background:var(--panel);transition:border-color .2s,color .2s}
+/* Smaller than 980px: the hero stacks and centres, so photo, name and buttons share one axis */
+@media (max-width:979px){
+  .hero .wrap{grid-template-columns:1fr;gap:22px;text-align:center}
+  .vizier{width:260px}
+  .chips{grid-template-columns:repeat(4,max-content);justify-content:center}
+  nav.links{justify-content:center}
+}
+nav.links a{font:500 .8rem/1 var(--mono);color:var(--text);text-decoration:none;padding:12px 10px;border:1px solid var(--gold-s);background:var(--panel);transition:border-color .2s,color .2s}
 nav.links a:hover{border-color:var(--rose);color:var(--rose)}
 
 /* Sections */
@@ -140,6 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   header.hero{padding:36px 0 26px}
   .hero .wrap{grid-template-columns:1fr;gap:22px;text-align:center}
   .vizier{width:236px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px 16px}
   .chips,nav.links{justify-content:center}
   h2{font-size:1.7rem}
   .wrap{padding:0 16px}
