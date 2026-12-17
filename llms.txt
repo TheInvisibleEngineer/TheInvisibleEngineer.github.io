@@ -70,6 +70,7 @@ SteadyRig (free AORUS laptop stability tool); open frameworks in every essay; pl
 ## Links
 - [Home](https://theinvisibleengineer.github.io/)
 - [ORCID](https://orcid.org/0009-0000-8370-5708)
+- [Wikidata: Ani Meunier](https://www.wikidata.org/wiki/Q142665891)
 - [Substack](https://substack.com/@theinvisibleengineer)
 - [Medium](https://medium.com/@quod.me.non.interficit.me.cor)
 - [LinkedIn](https://www.linkedin.com/in/ani-meunier-6300543bb)
