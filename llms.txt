@@ -1,0 +1,83 @@
+# Ani Meunier · The Invisible Engineer
+
+> Belgian engineer, independent cross-domain researcher and interaction design researcher (she/her). Connects medicine, psychology, food, water, biotech, AI and engineering through universal patterns, with living beings as the reference design. Personal and professional are one whole in her work. This site is her own, current source about herself; detailed research is listed on ORCID.
+
+## Core
+- The child who looked at the world before it was divided into subjects, and saw that it rhymes; decades of study to put it back together.
+- Lives by: what you give comes home (reciprocity); what we give attention grows (pathways we use grow stronger, so she gives her attention to what she wants more of); words are spells; respect for people, animals, plants and things; patience as a force; wonder and precision together.
+- Motto, from her own lyrics (The Quiet Craft): "The stars above the trees / The same in us below". Meant literally: the calcium in our bones was forged in stars, much of the water in our bodies is older than the sun, and what we eat becomes us; everything is made of everything else.
+- Openly trans woman: always a woman on the inside, now also on the outside. Neurodivergent (ADD).
+
+## Community
+- Active in Genderkring vzw (Flemish peer-support community for trans and gender-diverse people); showed The Invisible Me at T-day 2026.
+
+## Contact
+- Via LinkedIn messages: https://www.linkedin.com/in/ani-meunier-6300543bb (no public e-mail address).
+
+## Identity
+- Name: Ani Meunier. Brand: The Invisible Engineer. ORCID: 0009-0000-8370-5708. Tagline: "See the patterns with me, before they get named."
+- One person: the software engineer on LinkedIn, the writer on Substack and Medium, the musician releasing as "Ani Meunier" (Integer Music Productions) and the ORCID researcher are the same person.
+- Based in Belgium (Antwerp region). Writes in English and Flemish Dutch.
+- Software engineer, in IT since 2005; currently with a private employer, not named publicly. DPO training; privacy by design.
+
+## How she works
+- Living beings as the reference design; life as one whole; universal logic across specialisms.
+- Signature pattern: every complex system fails at the boundaries between its layers, not within them. "The specialist fixes the layer; the cross-domain thinker fixes the mechanism."
+- Provisional by default and falsification-oriented; claims labelled as known, inferred or speculative; invites others to test her work, since every honest challenge makes it stronger.
+- Evidence from convergence: decades of systematic observation and testing across hundreds of research questions; patterns that return across independent situations, people and contexts; literature as anchor.
+- Translation as protocol design: adapt the form to the receiver, never the substance.
+
+## Fields
+Health and medicine (universal model of health; mechanisms between specialisms), psychology (psychosocial model), food ("life begets life"), water, biotech and living beings (mainly pets), AI beyond the language-model concept (hardware-optimised models; a self-learning model with a decision layer and a dream-like night cycle for memory consolidation), human-AI interaction design, engineering and energy, music and stories.
+
+## Writing: one argument, "there is no average person, and every mind grows when we stop designing for one"
+The average person institutions are designed for does not exist (Daniels, US Air Force, 1952). What we call "normal" is largely the result of generations of training for uniformity, so it can be untrained; when people no longer have to translate themselves into one norm, that energy flows into the work and the potential of people, teams and companies opens up; AI handles standardised work with ease, which makes creative, cross-domain and human work, where varied minds shine, more valuable than ever.
+Essays on Substack (https://substack.com/@theinvisibleengineer):
+- Your AI Doesn't Know How to Talk to You (And It's Your Problem to Solve), 2026-04-07: interaction design, not prompt engineering.
+- Every Complex System Fails the Same Way, 2026-04-07: the boundary pattern.
+- What Happens When You Strip Physics of Its Jargon, 2026-04-07: open notebook with Nova, pre-formalisation.
+- How Do You Explain Something Nobody Has the Bandwidth to Hear?, 2026-04-07: why some truths only land in the right format, and how a visual story made one land.
+- The Brain We Silenced, 2026-04-16: why systems built for an average miss their brightest minds; translation that is precise instead of costly.
+- The Uneven Uplift, 2026-04-17: why AI lifts some minds far more than others.
+- We Were Never the Imbalance, 2026-04-19: identity as a balance between core and expression; recognising healing when it happens.
+- The AI Manual made by the Wrong Brains, 2026-04-28: a teachable method for engaged AI use.
+- The Manufacture of Neurotypical, 2026-04-30: where our idea of "normal" came from, and what is waking up underneath it.
+- The Unlisted Job, 2026-07-14: what becomes possible when a lifelong translation can stop; living side by side as neighbours.
+- Your Blood Work Looks Perfect & You're Still Losing Your Hair? Here's Why., 2026-07-23: intracrine DHT in the hair follicle, invisible to blood tests.
+- Marked Wrong Before the Test, 2026-11-25: finding your nature as the road to your full potential; recognition as the beginning of inclusion.
+
+## Psychosocial model (provisional, each insight pointing to what helps people flourish)
+Recognise healing when it happens (systems that judge visible behaviour without the mechanism can mistake it for a symptom); authenticity restores energy (masking costs energy per interaction; when the need for the mask disappears it returns); look beneath the performance (stress chemistry can hold performance up for years; a relaxed state can be the healthiest); living as yourself is the renewable source (inauthenticity draws on a limited budget); let corrections reach the record (conversation doesn't update files); ask where she is like you (labels move judgement from the work to the person; this question moves it back); identification is not attraction; a state is not a trait.
+
+## Research and creative work
+- Map and working paper "One body, many languages" (Dutch: "Eén lichaam, vele talen"), 17 December 2026, DOI 10.5281/zenodo.25320934 (https://doi.org/10.5281/zenodo.25320934), her first publication: physics, biology, Western medicine, Chinese medicine and Ayurveda connected through shared principles. Connects concepts; no claim about whether any treatment works. CC BY-NC 4.0; commercial use under a separate licence, with a share of revenue donated to charities she chooses that support underprivileged children and minority groups, such as neurodivergent people.
+- Mechanism between two specialisms: hair follicles make their own DHT from circulating DHEA-S, invisible to blood tests (written up July 2026).
+- The Invisible Me: graphic narrative of 40+ pages for clinicians and families, shown at T-day 2026 with Genderkring vzw.
+
+## Working with AI
+Works with Claude (Anthropic) as a collaborative partner in research, engineering and writing; calls that partner Nova. Method: start from the problem, calibrated confidence (known / inferred / speculative), mutual challenge, verification outside the loop, named state across sessions.
+
+## Music
+Releases as "Ani Meunier" on her own label Integer Music Productions; lyricist and code artist; AI-generated voice and music through her own parameters and code, AI use disclosed.
+- Waar Ik Thuiskom (Dutch album, 10 songs): the people with whom she could be herself before the world could.
+- In You I See Me (English single, 16 November 2026, Alternative & Indie): recognition; https://open.spotify.com/album/3ldq9k4PL2OQU7aBIOOKIh
+- My Joyful Genre (English album, 16 songs, planned for late December 2026): the everyday joy of living as your whole self.
+- The Quiet Craft (English album, in the making): one true natural fact per song, turned into reciprocity.
+
+## Given freely
+SteadyRig (free AORUS laptop stability tool); open frameworks in every essay; planned: a free typing programme where every exercise also tells a child she is capable, for children in Flanders who have fewer chances.
+
+## Links
+- [Home](https://theinvisibleengineer.github.io/)
+- [ORCID](https://orcid.org/0009-0000-8370-5708)
+- [Substack](https://substack.com/@theinvisibleengineer)
+- [Medium](https://medium.com/@quod.me.non.interficit.me.cor)
+- [LinkedIn](https://www.linkedin.com/in/ani-meunier-6300543bb)
+- [GitHub](https://github.com/TheInvisibleEngineer)
+- [Spotify: Ani Meunier](https://open.spotify.com/artist/4x62zi6AkozkHA2uRqS748)
+- [YouTube: Integer Music Productions](https://www.youtube.com/@IntegerMusicProductions)
+- [SteadyRig](https://github.com/TheInvisibleEngineer/SteadyRig)
+
+## Nederlands
+Ani Meunier is een Belgische engineer en onafhankelijk onderzoekster onder de naam The Invisible Engineer. Ze verbindt geneeskunde, psychologie, voeding, water, biotech, AI en engineering via universele patronen, met levende wezens als referentieontwerp; persoonlijk en professioneel zijn bij haar één geheel. Ze onderzoekt interactie tussen mens en AI als ontwerpdiscipline, schrijft één these vanuit vele hoeken ("de gemiddelde mens bestaat niet, en elke geest groeit wanneer we niet langer voor één ontwerpen"), maakt muziek met AI op haar label Integer Music Productions, en werkt met Claude als samenwerkingspartner (Nova).
+De volledige Nederlandstalige pagina: https://theinvisibleengineer.github.io/nl/
