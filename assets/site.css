@@ -167,6 +167,9 @@ h3.series{font:italic 600 1.3rem/1.2 var(--serif);margin:26px 0 6px}
 .reading{list-style:none;margin:0;padding:0}
 .reading li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
 .reading .t{font-style:italic;font-weight:600;color:var(--text)}
+/* essay and card titles that link to the full text: text colour with a fine gold underline */
+.reading .t a,.card h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold-s);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.reading .t a:hover,.card h3 a:hover{color:var(--rose);text-decoration-color:var(--rose)}
 .reading .d{font:400 .72rem/1.9 var(--mono);color:var(--gold-t);white-space:nowrap}
 .reading .s{grid-column:1/-1;color:var(--text-2);font-size:1rem}
 .releases{list-style:none;margin:18px 0 0;padding:0}

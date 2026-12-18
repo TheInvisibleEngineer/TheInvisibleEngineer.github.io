@@ -36,18 +36,19 @@ Health and medicine (universal model of health; mechanisms between specialisms),
 ## Writing: one argument, "there is no average person, and every mind grows when we stop designing for one"
 The average person institutions are designed for does not exist (US Air Force pilots measured in 1950; Daniels' report, 1952). What we call "normal" is largely the result of generations of training for uniformity, so it can be untrained; when people no longer have to translate themselves into one norm, that energy flows into the work and the potential of people, teams and companies opens up; AI handles standardised work with ease, which makes creative, cross-domain and human work, where varied minds shine, more valuable than ever.
 Essays on Substack (https://substack.com/@theinvisibleengineer):
-- Your AI Doesn't Know How to Talk to You (And It's Your Problem to Solve), 2026-04-07: interaction design, not prompt engineering.
-- Every Complex System Fails the Same Way, 2026-04-07: the boundary pattern.
-- What Happens When You Strip Physics of Its Jargon, 2026-04-07: open notebook with Nova, pre-formalisation.
-- How Do You Explain Something Nobody Has the Bandwidth to Hear?, 2026-04-07: why some truths only land in the right format, and how a visual story made one land.
-- The Brain We Silenced, 2026-04-16: why systems built for an average miss their brightest minds; translation that is precise instead of costly.
-- The Uneven Uplift, 2026-04-17: why AI lifts some minds far more than others.
-- We Were Never the Imbalance, 2026-04-19: identity as a balance between core and expression; recognising healing when it happens.
-- The AI Manual made by the Wrong Brains, 2026-04-28: a teachable method for engaged AI use.
-- The Manufacture of Neurotypical, 2026-04-30: where our idea of "normal" came from, and what is waking up underneath it.
-- The Unlisted Job, 2026-07-14: what becomes possible when a lifelong translation can stop; living side by side as neighbours.
-- Your Blood Work Looks Perfect & You're Still Losing Your Hair? Here's Why., 2026-07-23: intracrine DHT in the hair follicle, invisible to blood tests.
-- Marked Wrong Before the Test, 2026-11-25: finding your nature as the road to your full potential; recognition as the beginning of inclusion.
+- Your AI Doesn't Know How to Talk to You (And It's Your Problem to Solve) (https://theinvisibleengineer.substack.com/p/your-ai-doesnt-know-how-to-talk-to), 2026-04-07: interaction design, not prompt engineering.
+- Every Complex System Fails the Same Way (https://theinvisibleengineer.substack.com/p/every-complex-system-fails-the-same), 2026-04-07: the boundary pattern.
+- What Happens When You Strip Physics of Its Jargon (https://theinvisibleengineer.substack.com/p/what-happens-when-you-strip-physics), 2026-04-07: open notebook with Nova, pre-formalisation.
+- How Do You Explain Something Nobody Has the Bandwidth to Hear? (https://theinvisibleengineer.substack.com/p/how-do-you-explain-something-nobody), 2026-04-07: why some truths only land in the right format, and how a visual story made one land.
+- The Brain We Silenced (https://theinvisibleengineer.substack.com/p/the-brain-we-silenced), 2026-04-16: why systems built for an average miss their brightest minds; translation that is precise instead of costly.
+- The Uneven Uplift (https://theinvisibleengineer.substack.com/p/the-uneven-uplift), 2026-04-17: why AI lifts some minds far more than others.
+- We Were Never the Imbalance (https://theinvisibleengineer.substack.com/p/we-were-never-the-imbalance), 2026-04-19: identity as a balance between core and expression; recognising healing when it happens.
+- The AI Manual made by the Wrong Brains (https://theinvisibleengineer.substack.com/p/the-ai-manual-made-by-the-wrong-brains), 2026-04-28: a teachable method for engaged AI use.
+- The Manufacture of Neurotypical (https://theinvisibleengineer.substack.com/p/the-manufacture-of-neurotypical), 2026-04-30: where our idea of "normal" came from, and what is waking up underneath it.
+- They Said the Child Couldn't Focus. They Were Looking at the Wrong Thing. (https://theinvisibleengineer.substack.com/p/they-said-the-child-couldnt-focus), 2026-05-19: what a neurodivergent child is often doing while she seems to learn nothing; why those traits gain value as AI changes work; six techniques for parents.
+- The Unlisted Job (https://theinvisibleengineer.substack.com/p/the-unlisted-job), 2026-07-14: what becomes possible when a lifelong translation can stop; living side by side as neighbours.
+- Your Blood Work Looks Perfect & You're Still Losing Your Hair? Here's Why. (https://theinvisibleengineer.substack.com/p/your-blood-work-looks-perfect-and), 2026-07-23: intracrine DHT in the hair follicle, invisible to blood tests.
+- Marked Wrong Before the Test (https://theinvisibleengineer.substack.com/p/marked-wrong-before-the-test), 2026-11-25: finding your nature as the road to your full potential; recognition as the beginning of inclusion.
 
 ## Psychosocial model (provisional, each insight pointing to what helps people flourish)
 Recognise healing when it happens (systems that judge visible behaviour without the mechanism can mistake it for a symptom); authenticity restores energy (masking costs energy per interaction; when the need for the mask disappears it returns); look beneath the performance (stress chemistry can hold performance up for years; a relaxed state can be the healthiest); living as yourself is the renewable source (inauthenticity draws on a limited budget); let corrections reach the record (conversation doesn't update files); ask where she is like you (labels move judgement from the work to the person; this question moves it back); identification is not attraction; a state is not a trait.
