@@ -70,7 +70,9 @@ header.hero{padding:64px 0 44px}
 .readout{font:400 .72rem/1.5 var(--mono);color:var(--text-3);margin:14px 0 0;letter-spacing:.02em}
 .kicker{font:500 .8rem/1 var(--mono);color:var(--gold-t);letter-spacing:.14em;margin:0 0 12px}
 h1{font:600 clamp(2.7rem,6.5vw,4.3rem)/1.02 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
-.tagline{font:italic 500 1.4rem/1.35 var(--serif);color:var(--text-2);margin:0 0 22px}
+.tagline{font:italic 500 1.4rem/1.35 var(--serif);color:var(--text-2);margin:0 0 8px}
+.promise{font:400 1.05rem/1.5 var(--serif);color:var(--text-2);margin:0 0 22px;max-width:34em}
+@media (max-width:979px){.promise{margin-left:auto;margin-right:auto}}
 .chips{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 18px;margin:0 0 24px;padding:0;list-style:none;font:400 .76rem/1.4 var(--mono);color:var(--text-2)}
 .chips li{display:inline-flex;align-items:center;gap:7px}
 .chips li::before{content:"";width:5px;height:5px;border:1px solid var(--gold-s);transform:rotate(45deg);flex:none}
