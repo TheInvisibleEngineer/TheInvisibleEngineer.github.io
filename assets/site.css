@@ -162,6 +162,8 @@ h3.series{font:italic 600 1.3rem/1.2 var(--serif);margin:26px 0 6px}
 
 footer{margin-top:40px;padding:26px 0 56px;border-top:1px solid var(--line);font:400 .74rem/1.6 var(--mono);color:var(--text-3)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .about-page{flex-basis:100%;margin:0 0 6px;max-width:62em;color:var(--text-2)}
+footer .about-page strong{font-weight:600;color:var(--text)}
 
 @media (max-width:760px){
   .leafnet{left:auto;width:300px;height:346px;right:-110px;top:-10px;opacity:.3}
