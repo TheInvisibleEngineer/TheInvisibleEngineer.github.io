@@ -1,111 +1,138 @@
+/*! theinvisibleengineer.github.io · site.css
+ * Design system "Nova Instrument": Pearl (light, default) and Rosé (dark).
+ * Structure: fonts · tokens · base · sky · hero · sections · components · footer · language switch
+ *            · motion (vines, text, light effects, interaction) · scroll-driven · responsive · reduced motion · print
+ * Motion principles: progressive enhancement (the page is complete without JavaScript or animation);
+ * ambient loops are slow and animate only opacity and transform; one-off effects run once per trigger
+ * and return to rest; everything is off with prefers-reduced-motion.
+ */
+
+/* ---------- Fonts (self-hosted, latin subset) ---------- */
 @font-face{font-family:"CG";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"CG";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:"CG";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"CG";src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
 @font-face{font-family:"JBM";src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JBM";src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-/* Nova Instrument Pearl (light, default): feminine white, nature, instrument precision */
+
+/* ---------- Tokens ---------- */
+/* Pearl (light, default) */
 :root{
   --abyss:#FBF8F6;--panel:#FFFFFF;--inset:#F6F0EE;--line:#EBE0DC;--line-2:#D9CBC6;
   --text:#2B2231;--text-2:#54485A;--text-3:#6A5F6E;
   --rose:#A8335F;--gold:#DDA58F;--gold-s:#B57A63;--gold-t:#8E4F3A;--gold-line:rgba(181,122,99,.75);
-  --sage-t:#3B7357;--sage-s:#7FA58F;
+  --sage-t:#3B7357;--sage-s:#7FA58F;--fly:#C08A2E;--sel:rgba(168,51,95,.18);--rim:rgba(168,51,95,.3);--disk:#F3E4EB;--disk-glow:rgba(255,255,255,.75);
   --star:rgba(110,80,96,.55);--glint:#A8335F;--glint-l:rgba(168,51,95,.5);--glow-rose:rgba(242,141,184,.16);--glow-sage:rgba(127,165,143,.14);--dot:rgba(181,122,99,.16);
   --serif:"CG","Cormorant Garamond",Georgia,serif;--mono:"JBM","JetBrains Mono",ui-monospace,Consolas,monospace;
   --maxw:940px;color-scheme:light}
-/* Nova Instrument Rosé (dark) */
-@media (prefers-color-scheme:dark){:root{
+/* Rosé (dark); screen only, so print always uses the light tokens */
+@media screen and (prefers-color-scheme:dark){:root{
   --abyss:#140C18;--panel:rgba(36,20,42,.78);--inset:#0F0913;--line:#3A2440;--line-2:#4A3050;
   --text:#F3E4E8;--text-2:#C8B2BA;--text-3:#A3909A;
   --rose:#F28DB8;--gold:#E0A894;--gold-s:#C98F7B;--gold-t:#E0A894;--gold-line:rgba(224,168,148,.6);
-  --sage-t:#5FCFA6;--sage-s:#4E9A80;
+  --sage-t:#5FCFA6;--sage-s:#4E9A80;--fly:#F4D27A;--sel:rgba(242,141,184,.3);--rim:rgba(242,141,184,.45);--disk:#2A1B31;--disk-glow:rgba(242,141,184,.30);
   --star:rgba(243,228,232,.7);--glint:#FFF4F8;--glint-l:rgba(242,141,184,.65);--glow-rose:rgba(242,141,184,.09);--glow-sage:rgba(95,207,166,.06);--dot:rgba(224,168,148,.09);color-scheme:dark}}
+
+/* ---------- Base ---------- */
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--text);font:500 19px/1.62 var(--serif);
+html{scrollbar-width:thin;scrollbar-color:var(--gold-s) transparent}
+::selection{background:var(--sel);color:var(--text)}
+body{position:relative;margin:0;color:var(--text);font:500 1.1875rem/1.62 var(--serif);
   background:radial-gradient(ellipse 55% 38% at 12% 0%,var(--glow-rose),transparent 70%),radial-gradient(ellipse 55% 38% at 88% 0%,var(--glow-sage),transparent 70%),radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/22px 22px,var(--abyss);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--rose);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--gold-t)}
-:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* Night sky: tiny stars and circuit constellations, static */
+/* ---------- Background sky: stars and circuit constellations (static SVG; see Twinkles) ---------- */
 .sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .st{fill:var(--star)}
-.sp{fill:var(--gold-s);opacity:.7}
-/* A few stars breathe, each on its own slow rhythm; opacity and transform only, off with reduced motion */
-.tw{animation:tw var(--d,5s) ease-in-out var(--dl,0s) infinite}
-@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
-.spk{transform-box:fill-box;transform-origin:center;animation:spk var(--d,8s) ease-in-out var(--dl,0s) infinite}
-@keyframes spk{0%,100%{opacity:.3;transform:scale(.7)}50%{opacity:.95;transform:scale(1.2)}}
+.sp{fill:var(--fly);opacity:.7}
 .cl{fill:none;stroke:var(--gold-s);stroke-width:.7;opacity:.45}
 .cn{fill:var(--abyss);stroke:var(--rose);stroke-width:.9;opacity:.75}
-@media (max-width:760px){.sky .cl,.sky .cn{opacity:.3}}
-/* Hero */
-header.hero{position:relative;overflow:hidden}
-.leafnet{position:absolute;left:calc(50% + 430px);top:-40px;width:520px;height:600px;pointer-events:none;opacity:.6}
-@media (max-width:1180px) and (min-width:761px){.leafnet{display:none}}
-.lf-edge{fill:none;stroke:var(--sage-s);stroke-width:1}
-.lf-rib{fill:none;stroke:var(--sage-s);stroke-width:1}
+
+/* ---------- Hero ---------- */
+header.hero{position:relative;overflow:hidden;padding:64px 0 44px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}
+/* Circuit leaf (decorative SVG). .lf-glow is a pulse that steps row by row from stem to tip (r0–r6: r0 uses the base delay, r1–r6 add .2s per row). */
+.leafnet{position:absolute;left:calc(50% + 430px);top:-40px;width:520px;height:600px;pointer-events:none;opacity:.6;transition:opacity 1.2s ease}
+.lf-edge,.lf-rib{fill:none;stroke:var(--sage-s);stroke-width:1}
 .lf-trace{fill:none;stroke:var(--gold-s);stroke-width:.9}
 .lf-node{fill:var(--panel);stroke:var(--rose);stroke-width:1.1}
-.hero .wrap{position:relative}
-header.hero{padding:64px 0 44px}
-.hero .wrap{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}
-.vizier{position:relative;width:280px;aspect-ratio:1;margin:0 auto}
+.lf-glow{fill:var(--rose);opacity:0;transform-box:fill-box;transform-origin:center;animation:lfp 10s steps(60) 1.5s infinite}
+.lf-glow.r1{animation-delay:1.7s}.lf-glow.r2{animation-delay:1.9s}.lf-glow.r3{animation-delay:2.1s}
+.lf-glow.r4{animation-delay:2.3s}.lf-glow.r5{animation-delay:2.5s}.lf-glow.r6{animation-delay:2.7s}
+@keyframes lfp{0%{opacity:0;transform:scale(.6)}3%{opacity:1;transform:scale(1.9)}10%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+/* Star tree (decorative SVG), the counterpart of the leaf on the other side */
+.treenet{--tw:clamp(150px,calc(50vw - 500px),240px);position:absolute;left:calc(50% - 480px - var(--tw));top:26px;width:var(--tw);height:calc(var(--tw) * 7 / 6);pointer-events:none;opacity:.8}
+/* Portrait: background-removed photo on a theme-coloured disk inside the instrument ring (SVG) */
+.vizier{position:relative;width:280px;aspect-ratio:1;margin:0 auto;cursor:default}
 .vizier img{position:absolute;inset:16.5%;width:67%;height:67%;border-radius:50%;object-fit:cover;display:block}
 .vizier svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vz-disk{position:absolute;inset:16.5%;border-radius:50%;background:radial-gradient(circle at 50% 36%,var(--disk-glow) 0,transparent 64%),var(--disk)}
+.vz-disk::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--disk-glow) 0,transparent 70%);opacity:0;transition:opacity 1.2s ease}
 .vz-ring{fill:none;stroke:var(--gold-s);stroke-width:1.2}
 .vz-tick{stroke:var(--gold-s);stroke-width:1.2}
 .vz-tick.l{stroke-width:2}
 .vz-inner{fill:none;stroke:var(--rose);stroke-width:1;stroke-dasharray:1.5 5;opacity:.8}
 .vz-lock{fill:none;stroke:var(--rose);stroke-width:2.4;stroke-linecap:round}
 .vz-dot{fill:var(--rose)}
-.vz-rot{transform-origin:150px 150px;animation:vz-close 1.4s cubic-bezier(.2,.7,.2,1) both}
-.vz-lockg{animation:vz-lock .5s ease-out 1.2s both}
+.vz-rot,.vz-lockg{transform-origin:150px 150px}
+.vz-rot{animation:vz-close 1.4s cubic-bezier(.2,.7,.2,1) both}
+.vz-lockg{animation:vz-lock .5s ease-out 1.2s both;transition:transform 1.6s cubic-bezier(.25,.7,.3,1)}
 @keyframes vz-close{from{transform:rotate(-75deg);opacity:.2}to{transform:rotate(0);opacity:1}}
 @keyframes vz-lock{from{opacity:0}to{opacity:1}}
+.vz-halo{position:absolute;inset:16.5%;border-radius:50%;border:1px solid var(--fly);box-shadow:0 0 12px var(--fly);opacity:0;pointer-events:none}
 .readout{font:400 .72rem/1.5 var(--mono);color:var(--text-3);margin:14px 0 0;letter-spacing:.02em}
 .kicker{font:500 .8rem/1 var(--mono);color:var(--gold-t);letter-spacing:.14em;margin:0 0 12px}
 h1{font:600 clamp(2.7rem,6.5vw,4.3rem)/1.02 var(--serif);margin:0 0 10px;letter-spacing:-.01em}
 .tagline{font:italic 500 1.4rem/1.35 var(--serif);color:var(--text-2);margin:0 0 8px}
 .promise{font:400 1.05rem/1.5 var(--serif);color:var(--text-2);margin:0 0 22px;max-width:34em}
-@media (max-width:979px){.promise{margin-left:auto;margin-right:auto}}
 .chips{display:grid;grid-template-columns:repeat(3,max-content);gap:6px 18px;margin:0 0 24px;padding:0;list-style:none;font:400 .76rem/1.4 var(--mono);color:var(--text-2)}
 .chips li{display:inline-flex;align-items:center;gap:7px}
 .chips li::before{content:"";width:5px;height:5px;border:1px solid var(--gold-s);transform:rotate(45deg);flex:none}
 nav.links{display:flex;flex-wrap:wrap;gap:6px}
-/* Smaller than 980px: the hero stacks and centres, so photo, name and buttons share one axis */
-@media (max-width:979px){
-  .hero .wrap{grid-template-columns:1fr;gap:22px;text-align:center}
-  .vizier{width:260px}
-  .chips{grid-template-columns:repeat(4,max-content);justify-content:center}
-  nav.links{justify-content:center}
-}
 nav.links a{font:500 .8rem/1 var(--mono);color:var(--text);text-decoration:none;padding:12px 10px;border:1px solid var(--gold-s);background:var(--panel);transition:border-color .2s,color .2s}
 nav.links a:hover{border-color:var(--rose);color:var(--rose)}
 
-/* Sections */
+/* ---------- Sections ---------- */
 section{padding:46px 0 10px}
 h2{font:italic 600 2rem/1.15 var(--serif);margin:0 0 16px;display:flex;align-items:baseline;gap:14px}
 h2 .idx{font:400 .78rem/1 var(--mono);font-style:normal;color:var(--gold-t);letter-spacing:.08em;padding-top:4px}
 h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-s),transparent);align-self:center}
 h3{font:600 1.22rem/1.25 var(--serif);margin:0 0 6px}
 p{margin:0 0 14px}
-.lead{font-size:1.16rem}
+.lead{font-size:1.08em}
 .note{font-size:.95rem;color:var(--text-3);font-style:italic}
+.note.snug{margin-top:8px}
+.proof{font:italic 500 1.12rem/1.6 var(--serif);color:var(--text-2);margin:0 0 30px;padding-left:24px;max-width:40em}
+/* Core */
+.motto{margin:26px 0 14px;padding:6px 0 6px 22px;border-left:2px solid var(--rose)}
+.motto blockquote{margin:0}
+.motto p{font:italic 500 1.6rem/1.35 var(--serif);margin:0 0 8px;color:var(--text)}
+.motto figcaption{font:400 .72rem/1.4 var(--mono);color:var(--text-3)}
+.motto figcaption em{font-style:normal;color:var(--gold-t)}
+.values{list-style:none;margin:6px 0 22px;padding:0}
+.values li{position:relative;padding:9px 0 9px 26px;color:var(--text-2)}
+.values li::before{content:"";position:absolute;left:1px;top:19px;width:10px;height:6px;border:1px solid var(--sage-t);border-radius:0 100% 0 100%;transform:rotate(-30deg)}
+.values b{color:var(--text);font-weight:600;font-style:italic}
+#core h3{font:italic 600 1.35rem/1.2 var(--serif);margin:8px 0 4px}
 
-/* Instrument panels: brass corner marks instead of boxes */
+/* ---------- Components ---------- */
+/* Card: corner marks drawn with background gradients instead of a border */
 .card{--c:var(--gold-line);position:relative;padding:18px 20px;margin:16px 0;background:
   linear-gradient(var(--c),var(--c)) top left/16px 1px no-repeat,linear-gradient(var(--c),var(--c)) top left/1px 16px no-repeat,
   linear-gradient(var(--c),var(--c)) top right/16px 1px no-repeat,linear-gradient(var(--c),var(--c)) top right/1px 16px no-repeat,
   linear-gradient(var(--c),var(--c)) bottom left/16px 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1px 16px no-repeat,
   linear-gradient(var(--c),var(--c)) bottom right/16px 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1px 16px no-repeat,var(--panel);
   transition:background-size .35s ease}
-.card:hover{background-size:24px 1px,1px 24px,24px 1px,1px 24px,24px 1px,1px 24px,24px 1px,1px 24px,auto}
-/* Starlight on two opposite corners of every card: a point of light with a fine cross, breathing slowly, each card on its own beat */
+.card:hover,.card.lit{background-size:24px 1px,1px 24px,24px 1px,1px 24px,24px 1px,1px 24px,24px 1px,1px 24px,auto}
+.card.lit{transition-duration:.7s}
+.card.near{background-size:20px 1px,1px 20px,20px 1px,1px 20px,20px 1px,1px 20px,20px 1px,1px 20px,auto}
+/* Corner glints: two pseudo-elements per card, timing staggered by nth-child */
 .card::before,.card::after{content:"";position:absolute;width:17px;height:17px;pointer-events:none;
   background:radial-gradient(circle,var(--glint) 0 1.3px,transparent 1.8px),
   linear-gradient(90deg,transparent,var(--glint-l) 50%,transparent) center/100% 1px no-repeat,
@@ -117,12 +144,13 @@ p{margin:0 0 14px}
 .card:nth-child(3n+2)::after{animation-duration:8.5s;animation-delay:-6s}
 .card:nth-child(3n)::before{animation-duration:6s;animation-delay:-4.5s}
 .card:nth-child(3n)::after{animation-duration:6s;animation-delay:-1s}
-@keyframes glint{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:.9;transform:scale(1.05)}}
 .card:hover::before,.card:hover::after{animation:none;opacity:1;transform:scale(1.25)}
+@keyframes glint{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:.9;transform:scale(1.05)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
 .grid .card{margin:0}
 .card p{margin:0;color:var(--text-2);font-size:1.02rem;line-height:1.55}
-.principles{margin:0;padding:0;list-style:none;counter-reset:p}
+#research .grid{margin-top:14px}
+.principles{margin:0;padding:0;list-style:none}
 .principles li{position:relative;padding:12px 0 12px 42px;border-bottom:1px solid var(--line)}
 .principles li:last-child{border-bottom:0}
 .principles li::before{content:"";position:absolute;left:4px;top:27px;width:22px;height:1px;background:var(--gold-s)}
@@ -135,55 +163,181 @@ p{margin:0 0 14px}
 .preview figure img{width:100%;height:auto;display:block;border:1px solid var(--line-2)}
 .preview .txt{flex:1 1 260px}
 .preview .txt p{color:var(--text-2)}
-
-/* Core */
-.motto{margin:26px 0 14px;padding:6px 0 6px 22px;border-left:2px solid var(--rose)}
-.motto p{font:italic 500 1.6rem/1.35 var(--serif);margin:0 0 8px;color:var(--text)}
-.motto cite{font:400 .72rem/1.4 var(--mono);color:var(--text-3);font-style:normal}
-.motto cite em{font-style:normal;color:var(--gold-t)}
-.values{list-style:none;margin:6px 0 22px;padding:0}
-.values li{position:relative;padding:9px 0 9px 26px;color:var(--text-2)}
-.values li::before{content:"";position:absolute;left:1px;top:19px;width:10px;height:6px;border:1px solid var(--sage-t);border-radius:0 100% 0 100%;transform:rotate(-30deg)}
-.values b{color:var(--text);font-weight:600;font-style:italic}
-#core h3{font:italic 600 1.35rem/1.2 var(--serif);margin:8px 0 4px}
-/* Writing */
 h3.series{font:italic 600 1.3rem/1.2 var(--serif);margin:26px 0 6px}
 .reading{list-style:none;margin:0;padding:0}
 .reading li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:11px 0;border-bottom:1px solid var(--line)}
 .reading .t{font-style:italic;font-weight:600;color:var(--text)}
 .reading .d{font:400 .72rem/1.9 var(--mono);color:var(--gold-t);white-space:nowrap}
 .reading .s{grid-column:1/-1;color:var(--text-2);font-size:1rem}
-#research .grid{margin-top:14px}
-/* Music */
 .releases{list-style:none;margin:18px 0 0;padding:0}
 .releases li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative;color:var(--text-2)}
 .releases li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:7px;border:1px solid var(--gold-s);transform:rotate(45deg)}
 .releases li strong,.releases li a strong{color:var(--text)}
 
+/* ---------- Footer ---------- */
 footer{margin-top:40px;padding:26px 0 56px;border-top:1px solid var(--line);font:400 .74rem/1.6 var(--mono);color:var(--text-3)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer .about-page{flex-basis:100%;margin:0 0 6px;max-width:62em;color:var(--text-2)}
 footer .about-page strong{font-weight:600;color:var(--text)}
+footer .about-page a{color:var(--text-2);text-decoration:underline;text-underline-offset:2px}
+footer .about-page a:hover{color:var(--text)}
 
-@media (max-width:760px){
-  .leafnet{left:auto;width:300px;height:346px;right:-110px;top:-10px;opacity:.3}
-  header.hero{padding:36px 0 26px}
-  .hero .wrap{grid-template-columns:1fr;gap:22px;text-align:center}
-  .vizier{width:236px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px 16px}
-  .chips,nav.links{justify-content:center}
-  h2{font-size:1.7rem}
-  .wrap{padding:0 16px}
-  .grid{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.proof{font:italic 500 1.12rem/1.6 var(--serif);color:var(--text-2);margin:0 0 30px;padding-left:24px;max-width:40em}
-
-/* language switch */
+/* ---------- Language switch ---------- */
 .topbar{position:relative;z-index:2;max-width:var(--maxw);margin:-44px auto 16px;padding:0 20px;display:flex;justify-content:flex-end}
 .langsw{display:flex;border:1px solid var(--gold-s);background:var(--panel)}
 .langsw a,.langsw span{font:500 .78rem/1 var(--mono);letter-spacing:.04em;padding:14px 14px;min-width:44px;text-align:center;text-decoration:none}
 .langsw a{color:var(--text-2)}
 .langsw a:hover{color:var(--rose)}
 .langsw span[aria-current]{background:var(--rose);color:var(--abyss)}
-@media (max-width:760px){.topbar{margin:-22px auto 10px}}
+
+/* ---------- Motion: vines between sections ---------- */
+/* Section dividers: ten SVG masks (assets/vines), longer and more detailed further down the page */
+main section+section::before{content:"";display:block;margin:0 0 26px;background:var(--sage-s);opacity:.85;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:left center;mask-position:left center;
+  transition:opacity 1.2s ease,background-color 1.2s ease}
+#approach::before{width:min(110px,100%);aspect-ratio:110/34;-webkit-mask-image:url(vines/approach.svg);mask-image:url(vines/approach.svg)}
+#domains::before{width:min(138px,100%);aspect-ratio:138/34;-webkit-mask-image:url(vines/domains.svg);mask-image:url(vines/domains.svg)}
+#writing::before{width:min(166px,100%);aspect-ratio:166/34;-webkit-mask-image:url(vines/writing.svg);mask-image:url(vines/writing.svg)}
+#insights::before{width:min(194px,100%);aspect-ratio:194/34;-webkit-mask-image:url(vines/insights.svg);mask-image:url(vines/insights.svg)}
+#research::before{width:min(222px,100%);aspect-ratio:222/34;-webkit-mask-image:url(vines/research.svg);mask-image:url(vines/research.svg)}
+#ai::before{width:min(250px,100%);aspect-ratio:250/34;-webkit-mask-image:url(vines/ai.svg);mask-image:url(vines/ai.svg)}
+#music::before{width:min(278px,100%);aspect-ratio:278/34;-webkit-mask-image:url(vines/music.svg);mask-image:url(vines/music.svg)}
+#now::before{width:min(306px,100%);aspect-ratio:306/34;-webkit-mask-image:url(vines/now.svg);mask-image:url(vines/now.svg)}
+#giving::before{width:min(334px,100%);aspect-ratio:334/34;-webkit-mask-image:url(vines/giving.svg);mask-image:url(vines/giving.svg)}
+#contact::before{width:min(384px,100%);aspect-ratio:384/34;-webkit-mask-image:url(vines/contact.svg);mask-image:url(vines/contact.svg)}
+main section.vine-lit::before{opacity:1;background-color:var(--rose)}
+/* One-time reveal on first view; used where scroll timelines are unsupported (see Scroll-driven) */
+html.grow main section+section::before{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.2,.7,.2,1) .15s,opacity 1.2s ease,background-color 1.2s ease}
+html.grow main section+section.seen::before{clip-path:inset(0 0 0 0)}
+
+/* ---------- Motion: text ---------- */
+/* Lettering: site.js splits titles and the motto into per-letter spans (aria-hidden, drawn via ::before) and reveals them
+   with a stagger. The original text stays in an .sr-only span for assistive technology, copying and indexing. */
+html.wave .tw-w{white-space:nowrap}
+.tw-c::before{content:attr(data-c)}
+.tw-s::before{content:" "}
+html.wave .tw-c{display:inline-block;opacity:0}
+html.wave .waved .tw-c{animation:twave 1.2s cubic-bezier(.3,.6,.3,1) var(--dl,0s) both}
+html.wave .slow.waved .tw-c{animation:mwave 2.6s cubic-bezier(.3,.55,.3,1) var(--dl,0s) both}
+/* Highlight (.lit, .shine) is added as a second animation, so the reveal is not restarted */
+html.wave .waved.lit .tw-c{animation:twave 1.2s cubic-bezier(.3,.6,.3,1) var(--dl,0s) both,shine 1.6s ease-in-out var(--dl,0s) 1 none}
+html.wave .waved.shine .tw-c{animation:twave 1.2s cubic-bezier(.3,.6,.3,1) var(--dl,0s) both,shine 1.4s ease-in-out var(--sd,0s) 1 none}
+html.wave .slow.waved.shine .tw-c{animation:mwave 2.6s cubic-bezier(.3,.55,.3,1) var(--dl,0s) both,shine 1.8s ease-in-out calc(var(--dl,0s) * .45) 1 none}
+@keyframes twave{0%{opacity:0;transform:translateY(.45em)}55%{opacity:1;transform:translateY(-.06em);text-shadow:0 0 9px var(--rim)}100%{opacity:1;transform:none;text-shadow:0 0 0 transparent}}
+@keyframes mwave{0%{opacity:0;transform:translateY(.6em) scale(.82);filter:blur(3px)}45%{opacity:.9;filter:blur(0)}60%{opacity:1;transform:translateY(-.09em) scale(1.04);text-shadow:0 0 14px var(--fly),0 0 3px #fff}100%{opacity:1;transform:none;text-shadow:0 0 0 transparent,0 0 0 transparent}}
+@keyframes shine{0%,100%{text-shadow:0 0 0 transparent}40%{text-shadow:0 0 10px var(--fly),0 0 2px var(--fly)}}
+/* Block reveal: one-time fade and translate with a diagonal mask sweep (.rise → .risen → .rested) */
+html.wave .rise:not(.rested){opacity:0;transform:translateY(12px);
+  -webkit-mask-image:linear-gradient(105deg,#000 38%,transparent 62%);mask-image:linear-gradient(105deg,#000 38%,transparent 62%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;
+  transition:opacity 1.3s cubic-bezier(.25,.7,.3,1),transform 1.6s cubic-bezier(.22,.9,.3,1),-webkit-mask-position 1.9s cubic-bezier(.3,.6,.3,1),mask-position 1.9s cubic-bezier(.3,.6,.3,1)}
+html.wave .rise.risen:not(.rested){opacity:1;transform:none;-webkit-mask-position:0 0;mask-position:0 0}
+
+/* ---------- Motion: light effects (layers created by site.js) ---------- */
+/* Stardust layer: pointer trail, tap burst, specks in the margins while scrolling, occasional falling star */
+.dust{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.dust span{position:absolute;left:0;top:0;margin:-1px 0 0 -1px;border-radius:50%;background:var(--fly);box-shadow:0 0 5px var(--fly);opacity:0}
+.dust i{position:absolute;left:0;top:0;width:var(--l,60px);height:1px;transform-origin:0 50%;opacity:0;background:linear-gradient(90deg,transparent,var(--fly) 80%,#fff)}
+.dust i::after{content:"";position:absolute;right:-2px;top:-1.5px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--fly)}
+.dust i.s2{height:3px;top:-1px;background:radial-gradient(circle,var(--fly) 0 .8px,transparent 1.2px) 0 0/7px 3px;-webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)}
+.dust i.s2::after{top:-.5px}
+.dust i.s3{height:1px;background:linear-gradient(90deg,transparent,var(--rose) 70%,#fff)}
+.dust i.s3::after{right:-4px;top:-3.5px;width:8px;height:8px;border-radius:0;box-shadow:none;background:#fff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+/* Grid light: occasional faint drops along the background grid, side margins only, wide screens only */
+.rain{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.rain i{position:absolute;width:4px;margin-left:-2px;background:radial-gradient(circle at 2px 11px,var(--c) 0 1.2px,transparent 1.8px) 0 0/4px 22px;opacity:.2;
+  -webkit-mask-image:linear-gradient(transparent,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 70%,transparent)}
+/* Twinkles: a subset of sky stars is replaced by positioned copies that animate opacity and transform */
+.sky .copied{opacity:0}
+.twinkles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.twinkles .tk{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--star) 0 30%,transparent 70%);animation:tw var(--d,5s) steps(8) var(--dl,0s) infinite;will-change:opacity}
+.twinkles .tk.sp{border-radius:0;background:var(--fly);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spkh var(--d,8s) steps(10) var(--dl,0s) infinite;will-change:transform,opacity}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes spkh{0%,100%{opacity:.3;transform:translate(-50%,-50%) scale(.7)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.2)}}
+/* Event effects: particles from a fully drawn divider to its title, star ripple, spark from the leaf tip */
+.pollen{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
+.pollen i{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 .8px,var(--fly) 1.4px,transparent 2.5px);box-shadow:0 0 6px var(--fly);opacity:0}
+.pollen i.lk{width:4px;height:4px;margin:-2px 0 0 -2px}
+.twinkles .rp{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle,var(--fly) 0 1.3px,transparent 6.5px);opacity:0}
+.twinkles .rise-spark{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 1px,var(--rose) 1.8px,transparent 3.5px);opacity:0}
+/* Tree lights: seven bands, staggered from trunk to crown (matching the seven rows of the leaf).
+   The keyframes use literal values, not custom properties, so the compositor can run them off the main thread. */
+.treelights{opacity:1}
+.treelights b{position:absolute;inset:0;opacity:0}
+.treelights i{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle,#fff 0 .9px,var(--fly) 1.6px,transparent 3.5px)}
+.treelights i.s{opacity:.75}
+.treelights.go b{animation:tlit 1.5s ease-in-out var(--d,0s) both}
+@keyframes tlit{0%,100%{opacity:0}35%{opacity:.9}}
+/* Portrait interaction (.meet) and leaf response (.answer); the photo itself is never filtered */
+.vizier.meet .vz-lockg{transform:rotate(-24deg)}
+.vizier.meet .vz-disk::after{opacity:1}
+.vizier.meet .vz-halo{animation:vzhalo 2.2s cubic-bezier(.2,.6,.3,1) both}
+@keyframes vzhalo{0%{opacity:0;transform:scale(.96)}20%{opacity:.7}100%{opacity:0;transform:scale(1.42)}}
+.leafnet.answer{opacity:.85}
+/* Pause hero animations while the hero is off-screen */
+header.hero.still *{animation-play-state:paused!important}
+
+/* ---------- Scroll-driven (CSS Scroll-driven Animations, behind @supports) ----------
+   animation-timeline and animation-range come from the W3C Scroll-driven Animations specification;
+   CSS validators that predate it report them as unknown. Browsers without support use the fallbacks above. */
+@supports (animation-timeline:view()){
+  /* divider reveal tied to scroll position; --vr sets where each one completes */
+  html.grow main section+section::before{transition:opacity 1.2s ease,background-color 1.2s ease;animation:vinegrow linear both;animation-timeline:view();animation-range:entry 0% cover var(--vr,32%)}
+  #approach{--vr:20%}#domains{--vr:28%}#writing{--vr:24%}#insights{--vr:36%}#research{--vr:30%}#ai{--vr:40%}#music{--vr:33%}#now{--vr:26%}#giving{--vr:38%}#contact{--vr:46%}
+  @keyframes vinegrow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  /* the rule beside each title draws in */
+  html.grow main h2::after{transform-origin:0 50%;animation:linedraw linear both;animation-timeline:view();animation-range:entry 20% cover 30%}
+  @keyframes linedraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+/* Reading progress: a thin scroll-linked bar with a marker at its tip */
+@supports (animation-timeline:scroll()){
+  body::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:30;pointer-events:none;opacity:.88;
+    background:radial-gradient(circle,#fff 0 .7px,transparent 1.1px) 0 0/23px 3px,radial-gradient(circle,rgba(255,255,255,.8) 0 .5px,transparent .9px) 11px 1px/37px 3px,linear-gradient(90deg,var(--sage-s),var(--rose),var(--fly),var(--sage-s),var(--rose)) 0 0/200% 100%;
+    box-shadow:0 0 7px var(--rim);transform-origin:0 50%;transform:scaleX(0);
+    animation:readprog linear both,barflow linear both;animation-timeline:scroll(root),scroll(root)}
+  html::after{content:"";position:fixed;top:-3px;left:0;width:9px;height:9px;border-radius:50%;z-index:31;pointer-events:none;
+    background:radial-gradient(circle,#fff 0 1.2px,var(--fly) 2px,transparent 4.5px);transition:box-shadow .5s ease;
+    animation:sparkride linear both;animation-timeline:scroll(root)}
+  html.chap::after{box-shadow:0 0 12px 3px var(--fly)}
+  @keyframes readprog{to{transform:scaleX(1)}}
+  @keyframes barflow{to{background-position:230px 0,-370px 1px,-400% 0}}
+  @keyframes sparkride{from{transform:translateX(-9px);opacity:0}4%{opacity:1}to{transform:translateX(calc(100vw - 9px));opacity:1}}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1260px) and (min-width:761px){.treenet{display:none}}
+@media (max-width:1180px) and (min-width:761px){.leafnet{display:none}}
+/* Smaller than 980px: the hero stacks and centres, so photo, name and buttons share one axis */
+@media (max-width:979px){
+  .hero .wrap{grid-template-columns:1fr;gap:22px;text-align:center}
+  .vizier{width:260px}
+  .promise{margin-left:auto;margin-right:auto}
+  .chips{grid-template-columns:repeat(4,max-content);justify-content:center}
+  nav.links{justify-content:center}
+}
+@media (max-width:760px){
+  .sky .cl,.sky .cn{opacity:.3}
+  .leafnet{left:auto;width:300px;height:346px;right:-110px;top:-10px;opacity:.3}
+  .treenet{left:6px;top:64px;width:84px;height:98px;opacity:.6}
+  header.hero{padding:36px 0 26px}
+  .vizier{width:236px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px 16px}
+  h2{font-size:1.7rem}
+  .wrap{padding:0 16px}
+  .grid{grid-template-columns:1fr}
+  .topbar{margin:-22px auto 10px}
+}
+
+/* ---------- Reduced motion: no animation or transition anywhere ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html::after,body::after{display:none}
+}
+
+/* ---------- Print: plain paper, decorative layers hidden ---------- */
+@media print{
+  .sky,.dust,.rain,.twinkles,.pollen,.leafnet,.treenet,.langsw,body::after,html::after,main section+section::before{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  a{color:#111!important}
+  .card{break-inside:avoid}
+  html.wave .tw-c,html.wave .rise{animation:none!important;opacity:1!important;transform:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+}

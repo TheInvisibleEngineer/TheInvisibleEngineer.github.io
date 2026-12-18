@@ -25,7 +25,7 @@
 
 ## How she works
 - Living beings as the reference design; life as one whole; universal logic across specialisms.
-- Signature pattern: every complex system fails at the boundaries between its layers, not within them. "The specialist fixes the layer; the cross-domain thinker fixes the mechanism."
+- Signature pattern: every complex system fails at the boundaries between its layers, not within them. "The specialist strengthens the layer; the cross-domain thinker strengthens what connects the layers."
 - Provisional by default and falsification-oriented; claims labelled as known, inferred or speculative; invites others to test her work, since every honest challenge makes it stronger.
 - Evidence from convergence: decades of systematic observation and testing across hundreds of research questions; patterns that return across independent situations, people and contexts; literature as anchor.
 - Translation as protocol design: adapt the form to the receiver, never the substance.
@@ -34,7 +34,7 @@
 Health and medicine (universal model of health; mechanisms between specialisms), psychology (psychosocial model), food ("life begets life"), water, biotech and living beings (mainly pets), AI beyond the language-model concept (hardware-optimised models; a self-learning model with a decision layer and a dream-like night cycle for memory consolidation), human-AI interaction design, engineering and energy, music and stories.
 
 ## Writing: one argument, "there is no average person, and every mind grows when we stop designing for one"
-The average person institutions are designed for does not exist (Daniels, US Air Force, 1952). What we call "normal" is largely the result of generations of training for uniformity, so it can be untrained; when people no longer have to translate themselves into one norm, that energy flows into the work and the potential of people, teams and companies opens up; AI handles standardised work with ease, which makes creative, cross-domain and human work, where varied minds shine, more valuable than ever.
+The average person institutions are designed for does not exist (US Air Force pilots measured in 1950; Daniels' report, 1952). What we call "normal" is largely the result of generations of training for uniformity, so it can be untrained; when people no longer have to translate themselves into one norm, that energy flows into the work and the potential of people, teams and companies opens up; AI handles standardised work with ease, which makes creative, cross-domain and human work, where varied minds shine, more valuable than ever.
 Essays on Substack (https://substack.com/@theinvisibleengineer):
 - Your AI Doesn't Know How to Talk to You (And It's Your Problem to Solve), 2026-04-07: interaction design, not prompt engineering.
 - Every Complex System Fails the Same Way, 2026-04-07: the boundary pattern.
@@ -58,7 +58,7 @@ Recognise healing when it happens (systems that judge visible behaviour without 
 - The Invisible Me: graphic narrative of 40+ pages for clinicians and families, shown at T-day 2026 with Genderkring vzw.
 
 ## Working with AI
-Works with different AI models as collaborative partners in research, engineering and writing, and calls her AI partner Nova. Method: start from the problem, calibrated confidence (known / inferred / speculative), mutual challenge, verification outside the loop, named state across sessions.
+Works with different AI models as collaborative partners in research, engineering and writing, and calls her AI partner Nova. Method: start from the problem, calibrated confidence (known / inferred / speculative), mutual challenge, verification outside the loop.
 
 ## Music
 Releases as "Ani Meunier" on her own label Integer Music Productions; lyricist and code artist; AI-generated voice and music through her own parameters and code, AI use disclosed.
